@@ -271,29 +271,51 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.08;
   .flatline__track img { height: 160px; }
 }
 
-/* ---------- Lineup banner (volume proof) ---------- */
+/* ---------- Lineup rows (volume proof) ---------- */
 .lineup { margin-top: 5rem; }
 .lineup__head {
   display: flex; align-items: baseline; gap: 1.5rem; flex-wrap: wrap;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
 }
 .lineup__head h3 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
 .lineup__head p { color: var(--muted); font-size: .95rem; margin: 0; }
-.lineup__figure {
+.lineup__row {
   /* Full-bleed: break out of the section's side padding */
-  position: relative;
   width: 100vw; margin: 0 calc(50% - 50vw);
-  cursor: zoom-in; background: var(--surface-2);
 }
-.lineup__figure + .lineup__figure { margin-top: 14px; }
-.lineup__figure img { width: 100%; height: auto; display: block; }
+.lineup__row + .lineup__row { margin-top: 1.75rem; }
 .lineup__label {
-  position: absolute; top: .9rem; left: var(--pad);
-  font-size: .68rem; text-transform: uppercase; letter-spacing: .14em;
-  background: rgba(12,12,13,.78); color: #f2f0eb;
-  padding: .3rem .7rem; border-radius: 999px; pointer-events: none;
+  padding: 0 var(--pad); margin: 0 0 .65rem;
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .14em;
+  color: var(--muted);
 }
-.lineup__figure:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lineup__label strong { color: var(--text, #f2f0eb); font-weight: 600; margin-right: .5rem; }
+.lineup__track {
+  display: grid; grid-template-columns: repeat(10, 1fr);
+  background: #fff;
+}
+.lineup__item { margin: 0; cursor: zoom-in; overflow: hidden; }
+.lineup__item img {
+  width: 100%; height: auto; aspect-ratio: 2 / 3; display: block;
+  transition: transform .35s ease;
+}
+.lineup__item:hover img { transform: scale(1.04); }
+.lineup__item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Phones and small tablets: each row becomes a swipeable strip of full-size looks */
+@media (max-width: 820px) {
+  .lineup__track {
+    display: flex; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .lineup__track::-webkit-scrollbar { display: none; }
+  .lineup__item { flex: 0 0 42vw; scroll-snap-align: start; }
+  .lineup__item:hover img { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lineup__item img { transition: none; }
+}
 
 /* ---------- Before / After ---------- */
 .ba-grid {
